@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function BookCard({
   id,
@@ -14,6 +15,8 @@ function BookCard({
   onDeleteBook,
   onEditBook
 }) {
+  const navigate = useNavigate();
+
   const [isEditing, setIsEditing] = useState(false);
 
   const [editedBook, setEditedBook] = useState({
@@ -144,11 +147,7 @@ function BookCard({
 
             <button
               className="details-button"
-              onClick={() =>
-                alert(
-                  `Книга: ${title}\nАвтор: ${author}\nРік: ${year}\nОпис: ${description}`
-                )
-              }
+              onClick={() => navigate(`/book/${id}`)}
             >
               Детальніше
             </button>
@@ -163,6 +162,7 @@ function BookCard({
                   year,
                   description
                 });
+
                 setIsEditing(true);
               }}
             >

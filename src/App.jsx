@@ -1,13 +1,18 @@
 
 import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
 import Header from "./components/Header";
 import Navbar from "./components/Navbar";
-import SearchBar from "./components/SearchBar";
-import CategoryFilter from "./components/CategoryFilter";
-import BookList from "./components/BookList";
 import Footer from "./components/Footer";
-import AddBookForm from "./components/AddBookForm";
+
+import Home from "./pages/Home";
+import Catalog from "./pages/Catalog";
+import Favorites from "./pages/Favorites";
+import About from "./pages/About";
+import Contacts from "./pages/Contacts";
+import BookDetails from "./pages/BookDetails";
+import NotFound from "./pages/NotFound";
 
 function App() {
   const [books, setBooks] = useState([
@@ -66,98 +71,93 @@ function App() {
   };
 
   const editBook = (updatedBook) => {
-  setBooks((prevBooks) =>
-    prevBooks.map((book) =>
-      book.id === updatedBook.id
-        ? { ...book, ...updatedBook }
-        : book
-    )
-  );
-};
+    setBooks((prevBooks) =>
+      prevBooks.map((book) =>
+        book.id === updatedBook.id
+          ? { ...book, ...updatedBook }
+          : book
+      )
+    );
+  };
+
   const deleteBook = (bookId) => {
-  const confirmed = window.confirm(
-    "Ви дійсно хочете видалити цю книгу?"
-  );
+    const confirmed = window.confirm(
+      "Ви дійсно хочете видалити цю книгу?"
+    );
 
-  if (!confirmed) return;
+    if (!confirmed) return;
 
-  setBooks((prevBooks) =>
-    prevBooks.filter((book) => book.id !== bookId)
-  );
+    setBooks((prevBooks) =>
+      prevBooks.filter((book) => book.id !== bookId)
+    );
 
-  setFavorites((prevFavorites) =>
-    prevFavorites.filter((id) => id !== bookId)
-  );
-};
-
-  const filteredBooks = books.filter((book) => {
-    const matchesSearch =
-      `${book.title} ${book.author}`
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase());
-
-    const matchesCategory =
-      selectedCategory === "Усі" ||
-      book.category === selectedCategory;
-
-    return matchesSearch && matchesCategory;
-  });
+    setFavorites((prevFavorites) =>
+      prevFavorites.filter((id) => id !== bookId)
+    );
+  };
 
   return (
     <>
       <Header />
       <Navbar />
 
-      <div className="favorites-counter">
-        ♥ Обрані книги: {favorites.length}
-      </div>
-      <div className="stats-container">
-  <div className="stat-card">
-    <span className="stat-icon">📚</span>
-    <div>
-      <h3>{books.length}</h3>
-      <p>Усього книг</p>
-    </div>
-  </div>
-
-  <div className="stat-card">
-    <span className="stat-icon">♥</span>
-    <div>
-      <h3>{favorites.length}</h3>
-      <p>Обрані книги</p>
-    </div>
-  </div>
-
-  <div className="stat-card">
-    <span className="stat-icon">✦</span>
-    <div>
-      <h3>{new Set(books.map((book) => book.category)).size}</h3>
-      <p>Категорії</p>
-    </div>
-  </div>
-</div>
-
-      <main>
-        <AddBookForm onAddBook={addBook} />
-
-        <SearchBar
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
+      <Routes>
+        <Route
+          path="/"
+          element={<Home books={books} />}
         />
 
-        <CategoryFilter
-          selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
+        <Route
+          path="/catalog"
+          element={
+            <Catalog
+              books={books}
+              favorites={favorites}
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              addBook={addBook}
+              toggleFavorite={toggleFavorite}
+              deleteBook={deleteBook}
+              editBook={editBook}
+            />
+          }
         />
 
-        <BookList
-          books={filteredBooks}
-          favorites={favorites}
-          onToggleFavorite={toggleFavorite}
-          onDeleteBook={deleteBook}
-          onEditBook={editBook}
+        <Route
+          path="/favorites"
+          element={
+            <Favorites
+              books={books}
+              favorites={favorites}
+              toggleFavorite={toggleFavorite}
+              deleteBook={deleteBook}
+              editBook={editBook}
+            />
+          }
         />
-      </main>
+
+        <Route
+          path="/about"
+          element={<About />}
+        />
+
+        <Route
+          path="/contacts"
+          element={<Contacts />}
+        />
+
+        <Route
+          path="/book/:id"
+          element={<BookDetails books={books} />}
+        />
+
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
+      </Routes>
 
       <Footer />
     </>
