@@ -1,12 +1,23 @@
 
-function SearchBar() {
+function SearchBar({ searchQuery, onSearchChange }) {
   return (
-    <div className="search-bar">
+    <div className="search-container">
       <input
         type="text"
-        placeholder="Введіть назву книги або автора..."
+        className="search-input"
+        placeholder="Пошук книги або автора..."
+        value={searchQuery}
+        onChange={(event) => onSearchChange(event.target.value)}
       />
-      <button>Пошук</button>
+
+      {searchQuery && (
+        <button
+          className="search-clear"
+          onClick={() => onSearchChange("")}
+        >
+          ✕
+        </button>
+      )}
     </div>
   );
 }

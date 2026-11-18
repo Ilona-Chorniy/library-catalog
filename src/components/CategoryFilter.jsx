@@ -1,16 +1,26 @@
 
-function CategoryFilter() {
+const categories = [
+  "Усі",
+  "Поезія",
+  "Готика",
+  "Жахи",
+  "Романтика"
+];
+
+function CategoryFilter({ selectedCategory, onCategoryChange }) {
   return (
     <div className="category-filter">
-      <label htmlFor="category">Оберіть категорію:</label>
-
-      <select id="category">
-        <option value="">Усі категорії</option>
-        <option value="fiction">Художня література</option>
-        <option value="poetry">Поезія</option>
-        <option value="science">Наукова література</option>
-        <option value="history">Історія</option>
-      </select>
+      {categories.map((category) => (
+        <button
+          key={category}
+          className={`category-button ${
+            selectedCategory === category ? "active" : ""
+          }`}
+          onClick={() => onCategoryChange(category)}
+        >
+          {category}
+        </button>
+      ))}
     </div>
   );
 }
