@@ -1941,3 +1941,700 @@ footer p:last-child {
     font-size: 35px;
   }
 }
+
+
+/* ========================================
+   ДЕТАЛЬНА ІНФОРМАЦІЯ ПРО КНИГУ
+======================================== */
+
+.book-details-info {
+  color: #cbbda8;
+  animation: detailsAppear 0.8s ease;
+}
+
+.book-details-info .hero-label {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.book-details-info h1 {
+  color: #e8d6b5;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.book-details-info .book-description {
+  color: #cbbda8;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+/* Характеристики книги */
+
+.book-metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.metadata-item {
+  padding: 18px;
+  background: linear-gradient(135deg, #30231f, #1d1715);
+  border: 1px solid rgba(197, 161, 93, 0.25);
+  border-radius: 7px;
+  transition: all 0.3s ease;
+}
+
+.metadata-item:hover {
+  transform: translateY(-5px);
+  border-color: #c5a15d;
+  box-shadow: 0 8px 20px rgba(197, 161, 93, 0.12);
+}
+
+.metadata-item span {
+  display: block;
+  color: #a99578;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.metadata-item strong {
+  color: #e1c27f;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+/* Кнопка переходу до каталогу */
+
+.book-details-actions {
+  margin-top: 30px;
+}
+
+.book-details-actions .details-button {
+  display: inline-block;
+  width: auto;
+  min-width: 220px;
+  padding: 14px 25px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ========================================
+   КНОПКА ДЕТАЛЬНІШЕ
+======================================== */
+
+.details-button {
+  width: 100%;
+  padding: 14px;
+  margin: 6px 0;
+  color: #e3c783;
+  background: linear-gradient(135deg, #292019, #171311);
+  border: 1px solid #a98243;
+  border-radius: 5px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.details-button:hover {
+  color: #211710;
+  background: linear-gradient(135deg, #e1c27f, #a77b39);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(197, 161, 93, 0.25);
+}
+
+/* ========================================
+   СТОРІНКА ПОМИЛКИ 404
+======================================== */
+
+.not-found-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 25px;
+  text-align: center;
+  animation: pageAppear 0.9s ease;
+}
+
+.not-found-content {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  padding: 65px 35px;
+  background:
+    radial-gradient(circle at center, #3a2426 0%, #211819 65%, #171313 100%);
+  border: 1px solid rgba(197, 161, 93, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.not-found-content::before,
+.not-found-content::after {
+  content: "✦";
+  position: absolute;
+  color: rgba(197, 161, 93, 0.35);
+  font-size: 65px;
+  animation: starGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.not-found-content::before {
+  top: 25px;
+  left: 30px;
+}
+
+.not-found-content::after {
+  right: 30px;
+  bottom: 25px;
+}
+
+.not-found-content h1 {
+  margin: 15px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(110px, 20vw, 190px);
+  line-height: 1;
+  letter-spacing: 12px;
+  background: linear-gradient(135deg, #f4dda2, #b18b4d, #f5d88e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 15px rgba(197, 161, 93, 0.2));
+  animation: numberFloat 4s ease-in-out infinite;
+}
+
+.not-found-content h2 {
+  color: #e6d4b5;
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 4vw, 32px);
+  margin-bottom: 20px;
+}
+
+.not-found-content > p {
+  max-width: 550px;
+  margin: 0 auto 35px;
+  color: #bfb09b;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.not-found-content .back-link {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   АНІМАЦІЇ
+======================================== */
+
+@keyframes numberFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes starGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: rotate(45deg) scale(1.15);
+  }
+}
+
+@keyframes detailsAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   АДАПТИВНІСТЬ
+======================================== */
+
+@media (max-width: 850px) {
+  .book-details {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 30px;
+  }
+
+  .book-details-cover {
+    width: 100%;
+    max-width: 350px;
+    min-height: 420px;
+    margin: 0 auto;
+  }
+
+  .book-details-info {
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .book-details-page {
+    padding: 0 15px 40px;
+  }
+
+  .book-details {
+    padding: 20px;
+  }
+
+  .book-details-cover {
+    min-height: 350px;
+  }
+
+  .book-details-cover h2 {
+    font-size: 27px;
+  }
+
+  .book-metadata {
+    grid-template-columns: 1fr;
+  }
+
+  .metadata-item {
+    text-align: left;
+  }
+
+  .not-found-content {
+    padding: 55px 20px;
+  }
+
+  .not-found-content h1 {
+    letter-spacing: 4px;
+  }
+
+  .not-found-content::before,
+  .not-found-content::after {
+    font-size: 35px;
+  }
+}
+
+/* ========================================
+   СОРТУВАННЯ КНИГ — DARK ACADEMIA
+======================================== */
+
+.sort-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 25px 30px;
+
+  background:
+    linear-gradient(135deg, #30231f, #1b1514);
+
+  border: 1px solid rgba(197, 161, 93, 0.45);
+  border-radius: 10px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(197, 161, 93, 0.04);
+
+  animation: sortAppear 0.7s ease both;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease;
+}
+
+.sort-container:hover {
+  border-color: #c5a15d;
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(197, 161, 93, 0.1);
+  transform: translateY(-3px);
+}
+
+.sort-container label {
+  color: #dfc48f;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 0.8px;
+}
+
+.sort-container select {
+  min-width: 230px;
+  padding: 13px 40px 13px 16px;
+
+  color: #e8d6b5;
+  background-color: #211916;
+
+  border: 1px solid #a98243;
+  border-radius: 6px;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+
+  cursor: pointer;
+  outline: none;
+
+  transition: all 0.3s ease;
+}
+
+.sort-container select:hover {
+  border-color: #e0bd70;
+  background-color: #35251f;
+  box-shadow: 0 0 12px rgba(197, 161, 93, 0.15);
+}
+
+.sort-container select:focus {
+  border-color: #e0bd70;
+  box-shadow: 0 0 0 3px rgba(197, 161, 93, 0.15);
+}
+
+.sort-container select option {
+  color: #e8d6b5;
+  background-color: #211916;
+  padding: 10px;
+}
+
+/* Анімація появи */
+
+@keyframes sortAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Адаптивність */
+
+@media (max-width: 600px) {
+  .sort-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    margin: 25px 12px;
+    padding: 20px;
+  }
+
+  .sort-container label {
+    text-align: center;
+  }
+
+  .sort-container select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.category-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 23px;
+  /* height: 23px; */
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 50px;
+  background: rgba(201, 164, 106, 0.12);
+  color: #c9a46a;
+  font-size: 20px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.category-button:hover .category-count,
+.category-button.active .category-count {
+  background: #c9a46a;
+  color: #211b18;
+  transform: scale(1.08);
+}
+
+.category-button {
+  transition: all 0.3s ease;
+}
+
+.category-button:hover {
+  transform: translateY(-3px);
+}
+/* Стани асинхронних операцій */
+
+.loading-message {
+  color: #d6b66f;
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  animation: pulseLoading 1.2s infinite alternate;
+}
+
+.error-message {
+  color: #ff8b8b;
+  background: rgba(130, 30, 30, 0.15);
+  border: 1px solid rgba(220, 90, 90, 0.4);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+@keyframes pulseLoading {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   ЗОВНІШНІЙ ПОШУК КНИГ — OPEN LIBRARY
+======================================== */
+
+.external-search {
+  margin: 55px auto;
+  padding: 35px;
+  max-width: 1100px;
+  background: linear-gradient(
+    145deg,
+    rgba(42, 29, 27, 0.96),
+    rgba(25, 22, 22, 0.98)
+  );
+  border: 1px solid rgba(190, 151, 91, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+  animation: externalSearchAppear 0.8s ease;
+}
+
+.external-search h2 {
+  color: #e2c28c;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.external-search > p {
+  color: #b9aa96;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.external-search form {
+  display: flex;
+  gap: 12px;
+  max-width: 750px;
+  margin: 0 auto 25px;
+}
+
+.external-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 18px;
+  color: #eadcc5;
+  background: #211b19;
+  border: 1px solid #735a3d;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.external-search input:focus {
+  border-color: #d6b16e;
+  box-shadow: 0 0 15px rgba(214, 177, 110, 0.2);
+}
+
+.external-search input::placeholder {
+  color: #887967;
+}
+
+.external-search button {
+  padding: 14px 24px;
+  color: #211a16;
+  background: linear-gradient(135deg, #d9b879, #a98249);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.external-search button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(190, 151, 91, 0.3);
+}
+
+.external-search button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Результати пошуку */
+
+.external-results {
+  margin-top: 30px;
+  animation: externalSearchAppear 0.5s ease;
+}
+
+.external-results h3 {
+  color: #d9b879;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.external-books-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Картка зовнішньої книги */
+
+.external-book-card {
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  background: rgba(65, 48, 38, 0.35);
+  border: 1px solid rgba(190, 151, 91, 0.2);
+  border-radius: 12px;
+  transition: 0.35s ease;
+}
+
+.external-book-card:hover {
+  transform: translateY(-5px);
+  border-color: #b9955d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.external-book-card img {
+  width: 95px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.external-book-card h4 {
+  color: #e5c995;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.external-book-card p {
+  color: #c3b49e;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.external-book-card a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #d6b16e;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.external-book-card a:hover {
+  color: #f2d59e;
+  text-decoration: underline;
+}
+
+/* Повідомлення про стани */
+
+.loading-message {
+  color: #d6b66f;
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  animation: pulseLoading 1.2s infinite alternate;
+}
+
+.error-message {
+  color: #ff9999;
+  background: rgba(130, 30, 30, 0.15);
+  border: 1px solid rgba(220, 90, 90, 0.4);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+@keyframes pulseLoading {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes externalSearchAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Адаптивність */
+
+@media (max-width: 600px) {
+  .external-search {
+    padding: 20px 15px;
+    margin: 35px 10px;
+  }
+
+  .external-search h2 {
+    font-size: 23px;
+  }
+
+  .external-search form {
+    flex-direction: column;
+  }
+
+  .external-search button {
+    width: 100%;
+  }
+
+  .external-books-list {
+    grid-template-columns: 1fr;
+  }
+
+  .external-book-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .external-book-card img {
+    width: 80px;
+    height: 120px;
+  }
+}

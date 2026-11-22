@@ -1,6 +1,8 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
+
+import { getStoredBooks, saveBooks } from "./services/storageService";
 
 import Header from "./components/Header";
 import Navbar from "./components/Navbar";
@@ -14,50 +16,66 @@ import Contacts from "./pages/Contacts";
 import BookDetails from "./pages/BookDetails";
 import NotFound from "./pages/NotFound";
 
+// Початкові книги бібліотеки
+const initialBooks = [
+  {
+    id: 1,
+    title: "Кобзар",
+    author: "Тарас Шевченко",
+    category: "Поезія",
+    year: 2020,
+    cover: "cover-burgundy",
+    description: "Безсмертна збірка української поезії."
+  },
+  {
+    id: 2,
+    title: "Франкенштейн",
+    author: "Мері Шеллі",
+    category: "Готика",
+    year: 2022,
+    cover: "cover-green",
+    description: "Таємнича історія про науку та людську природу."
+  },
+  {
+    id: 3,
+    title: "Дракула",
+    author: "Брем Стокер",
+    category: "Жахи",
+    year: 2021,
+    cover: "cover-black",
+    description: "Класичний готичний роман про легендарного вампіра."
+  },
+  {
+    id: 4,
+    title: "Гордість і упередження",
+    author: "Джейн Остін",
+    category: "Романтика",
+    year: 2023,
+    cover: "cover-brown",
+    description: "Історія кохання, характерів і суспільних умовностей."
+  }
+];
+
 function App() {
-  const [books, setBooks] = useState([
-    {
-      id: 1,
-      title: "Кобзар",
-      author: "Тарас Шевченко",
-      category: "Поезія",
-      year: 2020,
-      cover: "cover-burgundy",
-      description: "Безсмертна збірка української поезії."
-    },
-    {
-      id: 2,
-      title: "Франкенштейн",
-      author: "Мері Шеллі",
-      category: "Готика",
-      year: 2022,
-      cover: "cover-green",
-      description: "Таємнича історія про науку та людську природу."
-    },
-    {
-      id: 3,
-      title: "Дракула",
-      author: "Брем Стокер",
-      category: "Жахи",
-      year: 2021,
-      cover: "cover-black",
-      description: "Класичний готичний роман про легендарного вампіра."
-    },
-    {
-      id: 4,
-      title: "Гордість і упередження",
-      author: "Джейн Остін",
-      category: "Романтика",
-      year: 2023,
-      cover: "cover-brown",
-      description: "Історія кохання, характерів і суспільних умовностей."
-    }
-  ]);
+  // Початкове завантаження книг зі сховища
+  const [books, setBooks] = useState(() => {
+    const storedBooks = getStoredBooks();
+
+    return storedBooks.length > 0
+      ? storedBooks
+      : initialBooks;
+  });
 
   const [favorites, setFavorites] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Усі");
 
+  // Автоматичне збереження книг
+  useEffect(() => {
+    saveBooks(books);
+  }, [books]);
+
+  // Керування обраними книгами
   const toggleFavorite = (bookId) => {
     setFavorites((prevFavorites) =>
       prevFavorites.includes(bookId)
@@ -66,10 +84,12 @@ function App() {
     );
   };
 
+  // Додавання книги
   const addBook = (newBook) => {
     setBooks((prevBooks) => [...prevBooks, newBook]);
   };
 
+  // Редагування книги
   const editBook = (updatedBook) => {
     setBooks((prevBooks) =>
       prevBooks.map((book) =>
@@ -80,13 +100,8 @@ function App() {
     );
   };
 
+  // Видалення книги
   const deleteBook = (bookId) => {
-    const confirmed = window.confirm(
-      "Ви дійсно хочете видалити цю книгу?"
-    );
-
-    if (!confirmed) return;
-
     setBooks((prevBooks) =>
       prevBooks.filter((book) => book.id !== bookId)
     );

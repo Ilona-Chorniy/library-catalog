@@ -27,6 +27,8 @@ function BookCard({
     description
   });
 
+  const currentYear = new Date().getFullYear();
+
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -39,23 +41,50 @@ function BookCard({
   const handleSave = (event) => {
     event.preventDefault();
 
+    const cleanTitle = editedBook.title.trim();
+    const cleanAuthor = editedBook.author.trim();
+    const cleanDescription = editedBook.description.trim();
+    const publicationYear = Number(editedBook.year);
+
+    // Перевірка назви
+    if (cleanTitle.length < 2 || cleanTitle.length > 100) {
+      alert("Назва книги повинна містити від 2 до 100 символів!");
+      return;
+    }
+
+    // Перевірка автора
+    if (cleanAuthor.length < 2 || cleanAuthor.length > 60) {
+      alert("Ім'я автора повинно містити від 2 до 60 символів!");
+      return;
+    }
+
+    // Перевірка року
     if (
-      !editedBook.title.trim() ||
-      !editedBook.author.trim() ||
-      !editedBook.year
+      !editedBook.year ||
+      !Number.isInteger(publicationYear) ||
+      publicationYear < 1000 ||
+      publicationYear > currentYear
     ) {
-      alert("Заповніть усі обов'язкові поля!");
+      alert(`Введіть цілий рік від 1000 до ${currentYear}!`);
+      return;
+    }
+
+    // Перевірка опису
+    if (cleanDescription.length > 500) {
+      alert("Опис книги не повинен перевищувати 500 символів!");
       return;
     }
 
     onEditBook({
       id,
-      ...editedBook,
-      title: editedBook.title.trim(),
-      author: editedBook.author.trim(),
-      year: Number(editedBook.year)
+      title: cleanTitle,
+      author: cleanAuthor,
+      category: editedBook.category,
+      year: publicationYear,
+      description: cleanDescription || "Опис книги відсутній."
     });
 
+    alert("Інформацію про книгу успішно оновлено!");
     setIsEditing(false);
   };
 
@@ -83,17 +112,23 @@ function BookCard({
           <form className="edit-book-form" onSubmit={handleSave}>
             <input
               name="title"
+              type="text"
               value={editedBook.title}
               onChange={handleChange}
               placeholder="Назва книги"
+              minLength={2}
+              maxLength={100}
               required
             />
 
             <input
               name="author"
+              type="text"
               value={editedBook.author}
               onChange={handleChange}
               placeholder="Автор"
+              minLength={2}
+              maxLength={60}
               required
             />
 
@@ -114,6 +149,14 @@ function BookCard({
               value={editedBook.year}
               onChange={handleChange}
               placeholder="Рік видання"
+              min="1000"
+              max={currentYear}
+              step="1"
+              onKeyDown={(event) => {
+                if (["e", "E", "+", "-", "."].includes(event.key)) {
+                  event.preventDefault();
+                }
+              }}
               required
             />
 
@@ -122,6 +165,7 @@ function BookCard({
               value={editedBook.description}
               onChange={handleChange}
               placeholder="Опис книги"
+              maxLength={500}
             />
 
             <button type="submit" className="save-button">
@@ -171,7 +215,15 @@ function BookCard({
 
             <button
               className="delete-button"
-              onClick={onDeleteBook}
+             onClick={() => {
+  const confirmed = window.confirm(
+    `Ви дійсно хочете видалити книгу «${title}»?`
+  );
+
+  if (confirmed) {
+    onDeleteBook();
+  }
+}}
             >
               ✕ Видалити книгу
             </button>

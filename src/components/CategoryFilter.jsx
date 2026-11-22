@@ -7,18 +7,36 @@ const categories = [
   "Романтика"
 ];
 
-function CategoryFilter({ selectedCategory, onCategoryChange }) {
+function CategoryFilter({
+  selectedCategory,
+  onCategoryChange,
+  books = []
+}) {
+  const getCategoryCount = (category) => {
+    if (category === "Усі") {
+      return books.length;
+    }
+
+    return books.filter(
+      (book) => book.category === category
+    ).length;
+  };
+
   return (
     <div className="category-filter">
       {categories.map((category) => (
         <button
           key={category}
+          type="button"
           className={`category-button ${
             selectedCategory === category ? "active" : ""
           }`}
           onClick={() => onCategoryChange(category)}
         >
-          {category}
+          <span>{category}</span>
+          <span className="category-count">
+            {getCategoryCount(category)}
+          </span>
         </button>
       ))}
     </div>

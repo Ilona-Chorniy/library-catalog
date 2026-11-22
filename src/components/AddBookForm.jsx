@@ -13,33 +13,53 @@ function AddBookForm({ onAddBook }) {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!title.trim() || !author.trim() || !year) {
-      alert("Заповніть усі обов'язкові поля!");
+    const cleanTitle = title.trim();
+    const cleanAuthor = author.trim();
+    const cleanDescription = description.trim();
+    const publicationYear = Number(year);
+
+    // Перевірка назви
+    if (cleanTitle.length < 2 || cleanTitle.length > 100) {
+      alert("Назва книги повинна містити від 2 до 100 символів!");
       return;
     }
 
-    const publicationYear = Number(year);
+    // Перевірка автора
+    if (cleanAuthor.length < 2 || cleanAuthor.length > 60) {
+      alert("Ім'я автора повинно містити від 2 до 60 символів!");
+      return;
+    }
 
+    // Перевірка року
     if (
+      !year ||
       !Number.isInteger(publicationYear) ||
       publicationYear < 1000 ||
       publicationYear > currentYear
     ) {
-      alert(`Введіть коректний рік від 1000 до ${currentYear}!`);
+      alert(`Введіть цілий рік від 1000 до ${currentYear}!`);
+      return;
+    }
+
+    // Перевірка опису
+    if (cleanDescription.length > 500) {
+      alert("Опис книги не повинен перевищувати 500 символів!");
       return;
     }
 
     const newBook = {
       id: Date.now(),
-      title: title.trim(),
-      author: author.trim(),
+      title: cleanTitle,
+      author: cleanAuthor,
       category,
       year: publicationYear,
       cover: "cover-burgundy",
-      description: description.trim() || "Опис книги відсутній."
+      description: cleanDescription || "Опис книги відсутній."
     };
 
     onAddBook(newBook);
+
+    alert("Книгу успішно додано!");
 
     setTitle("");
     setAuthor("");
@@ -58,6 +78,8 @@ function AddBookForm({ onAddBook }) {
           placeholder="Назва книги"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
+          minLength={2}
+          maxLength={100}
           required
         />
 
@@ -66,6 +88,8 @@ function AddBookForm({ onAddBook }) {
           placeholder="Автор книги"
           value={author}
           onChange={(event) => setAuthor(event.target.value)}
+          minLength={2}
+          maxLength={60}
           required
         />
 
@@ -96,9 +120,10 @@ function AddBookForm({ onAddBook }) {
         />
 
         <textarea
-          placeholder="Короткий опис книги"
+          placeholder="Короткий опис книги (до 500 символів)"
           value={description}
           onChange={(event) => setDescription(event.target.value)}
+          maxLength={500}
         />
 
         <button type="submit">
