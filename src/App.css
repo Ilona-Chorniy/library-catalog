@@ -44,8 +44,6 @@
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d6b56f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
   font-family: var(--font-body);
-  font-size: 100%;
-  font-size: clamp(100%, 0.5rem + 0.6vw, 125%);
   line-height: 1.5;
   color: var(--text);
   background-color: var(--bg-deep);
@@ -68,7 +66,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 80px;
   scrollbar-gutter: stable;
 }
 
@@ -77,7 +75,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
-  font-size: 1.125rem;
+  font-size: 18px;
   background-color: var(--bg-deep);
   background-image:
     radial-gradient(ellipse at 50% 0%, #39251f 0%, transparent 55%),
@@ -131,8 +129,8 @@ p {
 header {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(2rem, 6vw, 4rem) clamp(2rem, 5vw, 3.5rem);
-  padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+  padding-block: clamp(32px, 6vw, 64px) clamp(32px, 5vw, 56px);
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
   text-align: center;
   background: linear-gradient(120deg, var(--bg-header), #39231f, var(--bg-header));
   border-bottom: 1px solid var(--gold-border);
@@ -144,19 +142,19 @@ header::after {
   content: "✦";
   position: absolute;
   color: #b99a65;
-  font-size: 1.75rem;
+  font-size: 28px;
   line-height: 1;
   opacity: 0.65;
   pointer-events: none;
 }
 
 header::before {
-  top: 1.5rem;
+  top: 24px;
   left: 12%;
 }
 
 header::after {
-  bottom: 1.5rem;
+  bottom: 24px;
   right: 12%;
 }
 
@@ -164,7 +162,7 @@ header h1 {
   margin: 0;
   color: #e9d5ad;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.2rem + 4.5vw, 4.25rem);
+  font-size: clamp(36px, 19.2px + 4.5vw, 68px);
   line-height: 1.15;
   letter-spacing: 0.04em;
   text-shadow: 0 0 25px rgba(194, 154, 88, 0.2);
@@ -172,9 +170,9 @@ header h1 {
 
 header p {
   max-width: 60ch;
-  margin: 1rem auto 0;
+  margin: 16px auto 0;
   color: #c1a889;
-  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  font-size: clamp(18px, 16px + 0.6vw, 22px);
   letter-spacing: 0.1em;
 }
 
@@ -182,8 +180,8 @@ nav {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding-block: 0.5rem;
-  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  padding-block: 8px;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
   background: var(--bg-nav);
   border-bottom: 1px solid #604634;
   -webkit-backdrop-filter: blur(12px);
@@ -195,7 +193,7 @@ nav ul {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem clamp(1.25rem, 4vw, 2.75rem);
+  gap: 4px clamp(20px, 4vw, 44px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -204,9 +202,9 @@ nav ul {
 nav a {
   position: relative;
   display: inline-block;
-  padding: 0.6rem 0.25rem;
+  padding: 9.6px 4px;
   color: var(--text-nav);
-  font-size: 1.25rem;
+  font-size: 20px;
   letter-spacing: 0.06em;
   text-decoration: none;
   transition: color 0.3s ease;
@@ -215,7 +213,7 @@ nav a {
 nav a::after {
   content: "";
   position: absolute;
-  bottom: 0.2rem;
+  bottom: 3.2px;
   left: 0;
   width: 0;
   height: 2px;
@@ -235,43 +233,43 @@ nav a:focus-visible::after {
 
 main {
   flex: 1 0 auto;
-  width: min(90rem, 94%);
-  margin-block: clamp(1.75rem, 4vw, 2.8rem) clamp(2.5rem, 6vw, 4rem);
+  width: min(1440px, 94%);
+  margin-block: clamp(28px, 4vw, 44.8px) clamp(40px, 6vw, 64px);
   margin-inline: auto;
-  padding: clamp(0.625rem, 2vw, 1.25rem);
+  padding: clamp(10px, 2vw, 20px);
   animation: fadeUp 1s var(--ease) backwards;
 }
 
 input,
 select,
 textarea {
-  min-height: 2.75rem;
+  min-height: 44px;
   max-width: 100%;
-  padding: 0.7rem 1rem;
+  padding: 11.2px 16px;
   background-color: var(--bg-field);
   color: #ead9bd;
   caret-color: var(--gold);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-s);
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.3;
   outline: none;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 textarea {
-  min-height: 7rem;
+  min-height: 112px;
   line-height: 1.5;
   resize: vertical;
 }
 
 select {
-  padding-inline-end: 2.5rem;
+  padding-inline-end: 40px;
   background-image: var(--select-arrow);
   background-repeat: no-repeat;
-  background-position: right 0.9rem center;
-  background-size: 0.75rem;
+  background-position: right 14.4px center;
+  background-size: 12px;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
@@ -297,14 +295,14 @@ textarea:focus {
 }
 
 button {
-  min-height: 2.75rem;
-  padding: 0.65rem 1.25rem;
+  min-height: 44px;
+  padding: 10.4px 20px;
   background: linear-gradient(135deg, #785039, #4d3028);
   color: #f1dfbd;
   border: 1px solid #a47a4b;
   border-radius: var(--radius-s);
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.2;
   cursor: pointer;
   touch-action: manipulation;
@@ -336,20 +334,20 @@ button:disabled {
 
 .search-container {
   position: relative;
-  width: min(100%, 32rem);
-  margin: 0 auto 1rem;
+  width: min(100%, 512px);
+  margin: 0 auto 16px;
 }
 
 .search-input {
   width: 100%;
-  padding-inline-end: 3rem;
+  padding-inline-end: 48px;
 }
 
 .search-clear {
   position: absolute;
   inset-block: 0;
   inset-inline-end: 0;
-  width: 2.75rem;
+  width: 44px;
   margin-block: auto;
   padding: 0;
   background: transparent;
@@ -370,12 +368,12 @@ button:disabled {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-block-end: 1.5rem;
+  gap: 8px;
+  margin-block-end: 24px;
 }
 
 .category-button {
-  padding: 0.5rem 1.125rem;
+  padding: 8px 18px;
   background: transparent;
   color: var(--text-nav);
   border: 1px solid var(--gold-border);
@@ -401,10 +399,10 @@ button:disabled {
 }
 
 section h2 {
-  margin-block: clamp(1.75rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 1.875rem);
+  margin-block: clamp(28px, 4vw, 40px) clamp(20px, 3vw, 30px);
   color: #e6c99a;
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.125rem);
+  font-size: clamp(26px, 19.2px + 1.6vw, 34px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.06em;
@@ -413,16 +411,16 @@ section h2 {
 }
 
 .add-book-section {
-  margin-block-start: clamp(2.5rem, 6vw, 4rem);
+  margin-block-start: clamp(40px, 6vw, 64px);
 }
 
 .add-book-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.875rem 1rem;
-  width: min(100%, 46rem);
+  gap: 14px 16px;
+  width: min(100%, 736px);
   margin-inline: auto;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(20px, 3vw, 32px);
   background: var(--bg-panel);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-m);
@@ -439,17 +437,17 @@ section h2 {
 
 .add-book-form button {
   justify-self: center;
-  min-width: min(100%, 16rem);
+  min-width: min(100%, 256px);
 }
 
 .book-list {
   --cols: 4;
-  --gap: clamp(1.25rem, 2vw, 2rem);
+  --gap: clamp(20px, 2vw, 32px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--gap);
-  margin-block-start: 1.875rem;
+  margin-block-start: 30px;
 }
 
 .book-item {
@@ -494,15 +492,12 @@ section h2 {
 }
 
 .book-card h3 {
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: 1.625rem;
   line-height: 1.2;
 }
 
 .book-card :where(p) {
   color: var(--text-soft);
-  font-size: 1.125rem;
+  font-size: 18px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -531,8 +526,8 @@ section h2 {
   justify-content: center;
   aspect-ratio: 2 / 3;
   container-type: inline-size;
-  margin: 1.125rem 1.125rem 1rem;
-  padding: 1rem;
+  margin: 18px 18px 16px;
+  padding: 16px;
   text-align: center;
   box-shadow:
     inset 0 0 25px rgba(0, 0, 0, 0.5),
@@ -561,10 +556,10 @@ section h2 {
   flex-direction: column;
   align-items: center;
   justify-content: space-around;
-  gap: 0.75rem;
+  gap: 12px;
   width: 100%;
   min-width: 0;
-  padding: 1.25rem 0.625rem;
+  padding: 20px 10px;
   color: #e6d2a5;
   border: 2px solid #c5a66a;
   outline: 1px solid rgba(197, 166, 106, 0.5);
@@ -574,7 +569,7 @@ section h2 {
 .cover-label {
   margin: 0;
   color: #d8bd82;
-  font-size: 0.75rem;
+  font-size: 12px;
   letter-spacing: 0.2em;
 }
 
@@ -583,8 +578,8 @@ section h2 {
   margin: 0;
   color: #f0dfb8;
   font-family: var(--font-body);
-  font-size: 1.5rem;
-  font-size: clamp(1.125rem, 11cqi, 1.875rem);
+  font-size: 24px;
+  font-size: clamp(18px, 11cqi, 30px);
   font-weight: 600;
   line-height: 1.1;
   overflow-wrap: anywhere;
@@ -594,20 +589,22 @@ section h2 {
 .cover-author {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 17px;
   font-style: italic;
 }
 
-.cover-decoration {
+.cover-decoration,
+.cover-divider {
   color: var(--gold);
-  font-size: 1.375rem;
   line-height: 1;
 }
 
+.cover-decoration {
+  font-size: 22px;
+}
+
 .cover-divider {
-  color: var(--gold);
-  font-size: 1.5rem;
-  line-height: 1;
+  font-size: 24px;
 }
 
 .book-info {
@@ -615,52 +612,52 @@ section h2 {
   flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
-  padding: 0 1.375rem 1.5rem;
+  padding: 0 22px 24px;
   color: #e8ddc9;
 }
 
 .book-info h3 {
-  margin-block: 0.75rem;
+  margin-block: 12px;
   color: var(--gold);
   font-family: var(--font-display);
-  font-size: 1.3125rem;
+  font-size: 21px;
 }
 
 .book-info p:not(.book-description) {
-  margin-block-end: 0.5rem;
+  margin-block-end: 8px;
 }
 
 .book-category {
   display: inline-block;
-  padding: 0.3rem 0.75rem;
+  padding: 4.8px 12px;
   color: var(--gold);
   border: 1px solid rgba(214, 181, 111, 0.5);
   border-radius: var(--radius-pill);
-  font-size: 0.875rem;
+  font-size: 14px;
   letter-spacing: 0.06em;
 }
 
 .book-description {
   max-width: 45ch;
-  margin: 0.5rem 0 auto;
-  padding-block-end: 1.25rem;
+  margin: 8px 0 auto;
+  padding-block-end: 20px;
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.6;
 }
 
 .book-info button {
   width: 100%;
-  max-width: 15rem;
+  max-width: 240px;
   margin: 0;
-  padding: 0.65rem 1.25rem;
+  padding: 10.4px 20px;
   background: transparent;
   color: var(--gold);
   border: 1px solid #b99a60;
 }
 
 .book-info button + button {
-  margin-block-start: 0.625rem;
+  margin-block-start: 10px;
 }
 
 .book-info button:hover {
@@ -712,7 +709,7 @@ section h2 {
 
 .edit-book-form {
   display: grid;
-  gap: 0.625rem;
+  gap: 10px;
   width: 100%;
 }
 
@@ -721,7 +718,7 @@ section h2 {
 }
 
 .edit-book-form textarea {
-  min-height: 5rem;
+  min-height: 80px;
 }
 
 .edit-book-form button {
@@ -735,10 +732,10 @@ section h2 {
 .empty-results {
   display: grid;
   justify-items: center;
-  gap: 0.5rem;
-  width: min(100%, 32rem);
-  margin: 2rem auto;
-  padding: clamp(2rem, 6vw, 3.5rem) 1.5rem;
+  gap: 8px;
+  width: min(100%, 512px);
+  margin: 32px auto;
+  padding: clamp(32px, 6vw, 56px) 24px;
   background: rgba(37, 29, 25, 0.5);
   border: 1px dashed var(--gold-border);
   border-radius: var(--radius-m);
@@ -748,7 +745,7 @@ section h2 {
 
 .empty-icon {
   color: var(--gold);
-  font-size: 3.5rem;
+  font-size: 56px;
   line-height: 1;
   opacity: 0.8;
 }
@@ -757,7 +754,7 @@ section h2 {
   margin: 0;
   color: var(--gold-light);
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 24px;
 }
 
 .empty-results p {
@@ -767,17 +764,17 @@ section h2 {
 }
 
 footer {
-  padding: 1.75rem 1.25rem;
-  padding-block-end: max(1.75rem, env(safe-area-inset-bottom));
+  padding: 28px 20px;
+  padding-block-end: max(28px, env(safe-area-inset-bottom));
   background: var(--bg-footer);
   color: #bba486;
   border-top: 1px solid var(--gold-border);
-  font-size: 1.0625rem;
+  font-size: 17px;
   text-align: center;
 }
 
 footer p {
-  margin-block-end: 0.25rem;
+  margin-block-end: 4px;
 }
 
 footer p:last-child {
@@ -802,15 +799,15 @@ footer p:last-child {
 @media (max-width: 1099px) {
   .book-list {
     --cols: 2;
-    --gap: 1.5rem;
-    max-width: 46rem;
+    --gap: 24px;
+    max-width: 736px;
     margin-inline: auto;
   }
 }
 
 @media (max-width: 600px) {
   body {
-    font-size: 1.0625rem;
+    font-size: 17px;
   }
 
   header::before,
@@ -819,21 +816,21 @@ footer p:last-child {
   }
 
   nav a {
-    font-size: 1.0625rem;
+    font-size: 17px;
   }
 
   main {
     width: 94%;
-    padding: 0.625rem 0;
+    padding: 10px 0;
   }
 
   .book-list {
     --cols: 1;
-    max-width: 26rem;
+    max-width: 416px;
   }
 
   .book-info {
-    padding: 0 1.125rem 1.375rem;
+    padding: 0 18px 22px;
   }
 
   .add-book-form {
@@ -843,22 +840,22 @@ footer p:last-child {
 
 @media (max-width: 360px) {
   .book-cover {
-    margin: 0.875rem 0.875rem 0.75rem;
-    padding: 0.75rem;
+    margin: 14px 14px 12px;
+    padding: 12px;
   }
 
   .cover-frame {
-    padding: 1rem 0.5rem;
+    padding: 16px 8px;
   }
 }
 
 @media (max-height: 480px) and (orientation: landscape) {
   html {
-    scroll-padding-top: 3.5rem;
+    scroll-padding-top: 56px;
   }
 
   header {
-    padding-block: 1.25rem;
+    padding-block: 20px;
   }
 }
 
